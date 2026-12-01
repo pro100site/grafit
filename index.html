@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grafit — Семейная баня в Бесагаше, Алматы</title>
+<meta name="description" content="Семейная баня Grafit в Бесагаше: русская парная на дровах и финская, до 12 человек, веники, чай, тандыр. Цены от 5 000 ₸ за час, рейтинг 4.9 в 2ГИС. Телефон +7 777 007 55 83.">
+<link rel="canonical" href="https://pro100site.github.io/grafit/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Grafit — Семейная баня в Бесагаше, Алматы">
+<meta property="og:description" content="Семейная баня Grafit в Бесагаше: русская парная на дровах и финская, до 12 человек, веники, чай, тандыр. Цены от 5 000 ₸ за час, рейтинг 4.9 в 2ГИС. Телефон +7 777 007 55 83.">
+<meta property="og:url" content="https://pro100site.github.io/grafit/">
+<meta property="og:image" content="https://pro100site.github.io/grafit/img/og.jpg">
+<meta property="og:site_name" content="Grafit">
+<meta property="og:locale" content="ru_KZ">
+<meta name="theme-color" content="#120D0A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23120D0A%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Georgia,serif%27 font-size=%2736%27 fill=%27%23E0A151%27 text-anchor=%27middle%27%3EG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --ink:#120D0A; --ink2:#1A120E; --card:#221811;
+  --line:rgba(224,161,81,.16); --line2:rgba(224,161,81,.09);
+  --cream:#F3E8D9; --muted:#A89684; --dim:#7C6A5A;
+  --brass:#E0A151; --ember:#C9752F; --ok:#84B892; --bad:#C98A7A;
+  --r:18px; --maxw:1180px;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+  radial-gradient(900px 520px at 82% -12%,rgba(224,161,81,.11),transparent 62%),
+  radial-gradient(700px 460px at -10% 28%,rgba(201,117,47,.08),transparent 62%),
+  var(--ink);
+  color:var(--cream);font-family:var(--sans);font-size:16px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;line-height:1.05;letter-spacing:-.005em}
+p{margin:0}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.kick{display:flex;align-items:center;gap:10px;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+.kick::before{content:"";width:26px;height:1px;background:var(--brass);opacity:.55}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.hdr{position:sticky;top:0;z-index:60;background:rgba(18,13,10,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}
+.hdr .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.logo{display:flex;align-items:center;gap:11px}
+.mono{position:relative;flex:0 0 34px;width:34px;height:34px;border:1px solid rgba(224,161,81,.48);border-radius:9px;display:grid;place-items:center;font-family:var(--serif);font-size:19px;color:var(--brass)}
+.mono::after{content:"";position:absolute;inset:4px;border:1px solid rgba(224,161,81,.16);border-radius:5px}
+.brand b{display:block;font-family:var(--serif);font-size:1.1rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;line-height:1.1}
+.brand small{display:block;font-size:.6rem;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.nav{display:none;margin-left:auto;gap:22px;font-size:.85rem;color:#D8C8B6}
+.nav a:hover{color:var(--brass)}
+.hdr-cta{margin-left:auto;display:flex;align-items:center;gap:10px}
+.status{display:none;align-items:center;gap:7px;font-size:.75rem;color:var(--ok);white-space:nowrap}
+.status i{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px rgba(132,184,146,.13)}
+.status.closed{color:var(--bad)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 20px;border-radius:12px;border:1px solid transparent;font-family:var(--sans);font-size:.93rem;font-weight:600;cursor:pointer;transition:transform .18s ease,background .2s ease,border-color .2s ease}
+.btn svg{width:17px;height:17px;flex:0 0 17px}
+.btn-wa{background:linear-gradient(180deg,#317F5D,#22664A);color:#F3FFF9;box-shadow:0 10px 24px rgba(34,102,74,.26)}
+.btn-wa:hover{transform:translateY(-1px)}
+.btn-ghost{border-color:rgba(224,161,81,.34);background:rgba(224,161,81,.05);color:var(--cream)}
+.btn-ghost:hover{background:rgba(224,161,81,.1)}
+.btn-brass{background:var(--brass);color:#1B1206;box-shadow:0 12px 26px rgba(224,161,81,.18)}
+.btn-sm{min-height:42px;padding:0 15px;font-size:.85rem}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(224,161,81,.3);font-size:.9rem;font-weight:600;color:var(--cream)}
+.pill svg{width:16px;height:16px;color:var(--brass)}
+
+.hero{position:relative;padding:34px 0 40px;overflow:hidden}
+.hero .wrap{display:grid;gap:38px}
+.hero-txt{position:relative}
+.vlabel{display:none;position:absolute;left:-56px;top:4px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:.63rem;letter-spacing:.3em;text-transform:uppercase;color:#6E5D4E}
+h1{font-size:clamp(2.55rem,10.4vw,4.5rem);margin:14px 0 0}
+h1 em{font-style:italic;color:var(--brass)}
+.lead{margin:18px 0 0;color:#CBB9A5;font-size:1rem;max-width:46ch}
+.lead b{color:var(--cream);font-weight:600}
+.cta-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}
+.cta-row .btn{width:100%;justify-content:center;text-align:center;min-width:0}
+.tariffs{margin-top:28px;border-top:1px solid var(--line)}
+.tar{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line2);font-size:.88rem;color:#D3C2AE}
+.tar span{color:var(--muted)}
+.tar b{font-family:var(--serif);font-size:1.3rem;font-weight:600;color:var(--cream);white-space:nowrap}
+.tar b i{font-style:normal;font-size:.68rem;letter-spacing:.1em;color:var(--dim);margin-left:3px}
+.tar-note{margin-top:9px;font-size:.72rem;color:var(--dim)}
+
+.hero-fig{position:relative;margin:0;align-self:center}
+.frame{padding:9px;border:1px solid rgba(224,161,81,.3);border-radius:24px;background:rgba(224,161,81,.045)}
+.hero-fig img{width:100%;height:clamp(340px,74vw,520px);object-fit:cover;border-radius:16px}
+.stamp{position:absolute;left:-4px;bottom:-20px;width:112px;height:112px;border-radius:50%;border:1px solid rgba(224,161,81,.45);background:rgba(18,13,10,.88);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-7deg);box-shadow:0 16px 34px rgba(0,0,0,.5)}
+.stamp b{font-family:var(--serif);font-size:1.55rem;line-height:1;color:var(--brass)}
+.stamp small{font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:6px;line-height:1.35}
+.stamp i{font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-style:normal;margin-top:2px}
+
+.band{margin:44px 0 0}
+.band figure{position:relative;margin:0}
+.band img{width:100%;height:clamp(170px,33vw,300px);object-fit:cover}
+.band figcaption{position:absolute;left:20px;bottom:16px;padding:7px 12px;border-radius:8px;background:rgba(18,13,10,.62);backdrop-filter:blur(6px);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:#EADCC8}
+
+.sec{padding:62px 0 0}
+.sec-h{display:grid;gap:12px;margin-bottom:28px}
+h2{font-size:clamp(1.85rem,7vw,3rem)}
+h2 em{font-style:italic;color:var(--brass)}
+.sub{color:var(--muted);font-size:.9rem;max-width:56ch}
+
+.rows{border-top:1px solid var(--line)}
+.row{position:relative;display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:2px 12px;padding:16px 2px;border-bottom:1px solid var(--line)}
+.row::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;background:linear-gradient(90deg,var(--brass),transparent);transition:width .45s ease}
+.row:hover::after{width:100%}
+.row .n{font-size:.7rem;letter-spacing:.1em;color:var(--dim)}
+.row h3{font-size:clamp(1.12rem,4.3vw,1.45rem);font-weight:600}
+.row .meta{grid-column:2;font-size:.82rem;color:var(--muted)}
+.row .p{grid-column:3;grid-row:1 / span 2;text-align:right;font-family:var(--serif);font-size:clamp(1.25rem,5.4vw,1.85rem);color:var(--brass);white-space:nowrap}
+.row .p i{display:block;font-style:normal;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:1px}
+.incl{margin-top:16px;font-size:.83rem;color:var(--muted)}
+.incl b{color:#E7D9C6;font-weight:500}
+
+.tl{position:relative;display:grid;gap:24px;padding-left:32px;max-width:680px;margin-top:6px}
+.tl::before{content:"";position:absolute;left:8px;top:8px;bottom:10px;width:1px;background:linear-gradient(180deg,rgba(224,161,81,.45),rgba(224,161,81,.04))}
+.step{position:relative}
+.step::before{content:"";position:absolute;left:-28px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--ink);border:1px solid var(--brass);box-shadow:0 0 0 4px rgba(224,161,81,.07)}
+.step b{display:block;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin-bottom:4px}
+.step h3{font-size:1.2rem;margin-bottom:3px}
+.step p{color:#BFAE9B;font-size:.88rem}
+
+.two{display:grid;gap:26px}
+.dl{margin:0}
+.dl div{display:grid;grid-template-columns:36% 1fr;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
+.dl div:first-child{border-top:1px solid var(--line)}
+.dl dt{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);padding-top:3px}
+.dl dd{margin:0;font-size:.92rem;color:#E7D9C6}
+.rules{border:1px solid rgba(224,161,81,.22);border-radius:var(--r);padding:22px;background:linear-gradient(160deg,rgba(224,161,81,.09),rgba(224,161,81,.02))}
+.rules b{display:block;font-family:var(--serif);font-size:1.32rem;margin-bottom:12px}
+.rules ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:.89rem;color:#DCCCB8}
+.rules li{display:flex;gap:10px}
+.rules li::before{content:"";flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:var(--brass);opacity:.75;margin-top:9px}
+
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gal figure{position:relative;margin:0;aspect-ratio:4/5;border-radius:14px;overflow:hidden;border:1px solid var(--line2)}
+.gal figure:nth-child(3){grid-column:1 / -1;aspect-ratio:16/9}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:12px;bottom:10px;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:#EFE1CE;background:rgba(18,13,10,.58);padding:5px 9px;border-radius:7px;backdrop-filter:blur(4px)}
+
+.rev{display:grid;gap:12px}
+.rev blockquote{position:relative;margin:0;padding:22px 20px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(34,24,17,.5)}
+.rev blockquote::before{content:"";position:absolute;left:20px;top:0;width:36px;height:2px;background:var(--brass)}
+.rev p{font-size:.91rem;color:#E2D3C0;margin-bottom:14px}
+.rev cite{font-style:normal;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dim)}
+.rev-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px;font-size:.85rem;color:var(--muted)}
+.rev-foot a{color:var(--brass);border-bottom:1px solid rgba(224,161,81,.35);padding-bottom:1px}
+
+.find{display:grid;gap:26px}
+.fact{margin:0 0 20px;display:grid;gap:0}
+.fact div{padding:11px 0;border-bottom:1px solid var(--line2)}
+.fact dt{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:3px}
+.fact dd{margin:0;font-size:.97rem}
+.fact dd a{color:var(--cream)}
+.hours{display:grid;margin-top:6px}
+.hours div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed rgba(224,161,81,.13);font-size:.86rem}
+.hours span{color:var(--muted)}
+.hours div.now{color:var(--brass)}
+.hours div.now span{color:var(--brass)}
+#map{height:330px;border-radius:var(--r);border:1px solid rgba(224,161,81,.18);overflow:hidden;background:#1A120E}
+.map-note{margin-top:10px;font-size:.72rem;color:var(--dim)}
+
+.final{margin-top:64px;padding:54px 0 58px;border-top:1px solid var(--line);background:radial-gradient(640px 300px at 18% 0%,rgba(224,161,81,.13),transparent 72%)}
+.final .wrap{display:grid;gap:20px}
+.final h2{font-size:clamp(1.9rem,7.4vw,3rem);max-width:24ch}
+.final p{color:var(--muted);font-size:.92rem;max-width:52ch}
+.final .cta-row{margin-top:4px}
+
+.ft{padding:32px 0 104px;border-top:1px solid var(--line2);font-size:.8rem;color:#8A7A6A}
+.ft .wrap{display:grid;gap:10px}
+.ft b{color:#C4B4A2;font-weight:500}
+.ft a{border-bottom:1px solid rgba(224,161,81,.28)}
+
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:70;display:flex;gap:8px;padding:8px;border-radius:16px;background:rgba(18,13,10,.93);backdrop-filter:blur(12px);border:1px solid rgba(224,161,81,.24);box-shadow:0 18px 40px rgba(0,0,0,.5);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .28s ease,transform .28s ease}
+.sticky.on{opacity:1;transform:none;pointer-events:auto}
+.sticky .btn{flex:1 1 0;min-width:0;min-height:46px;font-size:.88rem}
+
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+@media(min-width:760px){
+  .brand small{font-size:.62rem}
+  .rev{grid-template-columns:repeat(3,1fr)}
+  .gal{grid-template-columns:repeat(3,1fr);gap:14px}
+  .gal figure:nth-child(3){grid-column:auto;aspect-ratio:4/5}
+  .ft .wrap{grid-template-columns:1fr auto;align-items:end}
+}
+@media(min-width:900px){
+  .nav{display:flex}
+  .status{display:inline-flex}
+  .hero{padding:46px 0 54px}
+  .hero .wrap{grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .hero-fig img{height:520px}
+  .two{grid-template-columns:1.18fr .82fr;gap:46px}
+  .find{grid-template-columns:.88fr 1.12fr;gap:44px}
+  #map{height:100%;min-height:430px}
+  .sec{padding:76px 0 0}
+  .sticky{display:none}
+  .ft{padding-bottom:34px}
+  .hdr-cta .pill span{display:inline}
+}
+@media(min-width:1100px){
+  .vlabel{display:block}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none;transition:none}
+}
+
+.pill span{display:none}
+.hdr .pill{padding:0 12px}
+@media(min-width:900px){.hdr .pill span{display:inline}}
+.stamp-end{display:none}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Grafit — на главную">
+    <span class="mono" aria-hidden="true">G</span>
+    <span class="brand"><b>Grafit</b><small>семейная баня · Бесагаш</small></span>
+  </a>
+  <nav class="nav" aria-label="Разделы страницы">
+    <a href="#baths">Парные</a><a href="#ritual">Вечер</a><a href="#inside">Что внутри</a>
+    <a href="#reviews">Отзывы</a><a href="#find">Как найти</a>
+  </nav>
+  <div class="hdr-cta">
+    <span class="status" id="status"><i></i><span id="status-text">Часы работы</span></span>
+    <a class="pill" href="tel:+77770075583"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.7a16 16 0 0 0 6.2 6.2l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>+7 777 007 55 83</span></a>
+  </div>
+</div></header><main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-txt rv">
+      <span class="vlabel">Семейная баня · Бесагаш</span>
+      <p class="kick">Бесагаш · Райымбек батыра, 2Б</p>
+      <h1>Пар, тишина и <em>время без спешки</em></h1>
+      <p class="lead">Русская парная на дровах и финская, комнаты отдыха <b>до 12 человек</b>, веники, чай и тандырный хлеб. Без алкоголя — спокойно и по-домашнему.</p>
+      <div class="cta-row">
+        <a class="btn btn-wa" href="https://wa.me/77770075583?text=Здравствуйте!%20Хочу%20забронировать%20баню%20Grafit.%20Подскажите%20свободное%20время" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42-.14 0-.31-.02-.47-.02s-.44.06-.67.31c-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>Написать в WhatsApp</a>
+        <a class="btn btn-ghost" href="tel:+77770075583"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.7a16 16 0 0 0 6.2 6.2l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Позвонить</a>
+      </div>
+      <div class="tariffs">
+        <div class="tar"><span>Русская баня · до 7 человек</span><b>5 000 <i>₸ / час</i></b></div>
+        <div class="tar"><span>На дровах · 6–8 человек</span><b>7 500 <i>₸ / час</i></b></div>
+        <div class="tar"><span>Финская и русская · 10–12 человек</span><b>7 500 <i>₸ / час</i></b></div>
+      </div>
+      <p class="tar-note">Прайс — из карточки 2ГИС. Свободные часы подтверждаем по телефону.</p>
+    </div>
+    <figure class="hero-fig rv">
+      <div class="frame">
+        <img src="img/hero.jpg" width="900" height="1200" alt="Grafit — семейная баня в Бесагаше" fetchpriority="high" decoding="async">
+      </div>
+      <div class="stamp"><b>4.9</b><small>2ГИС</small><i>103 оценки</i></div>
+    </figure>
+  </div>
+</section><figure class="band">
+  <img src="img/band.jpg" width="1800" height="732" alt="Банный комплекс Grafit — вид со стороны улицы" loading="lazy" decoding="async">
+  <figcaption>Grafit · Бесагаш, Талгарский район</figcaption>
+</figure><section class="sec" id="baths"><div class="wrap">
+  <div class="sec-h rv"><p class="kick">Прайс</p>
+    <h2>Выбирайте <em>по размеру компании</em></h2>
+    <p class="sub">Три парных под разное число гостей. Цены — из карточки в 2ГИС, обновлены 9 февраля 2026.</p>
+  </div>
+  <div class="rows rv"><div class="row"><span class="n">01</span><h3>Русская баня</h3><p class="p">5 000<i>₸ / час</i></p><p class="meta">до 7 человек · пар на дровах</p></div><div class="row"><span class="n">02</span><h3>Баня на дровах</h3><p class="p">7 500<i>₸ / час</i></p><p class="meta">6–8 человек · отдельная парная</p></div><div class="row"><span class="n">03</span><h3>Финская и русская</h3><p class="p">7 500<i>₸ / час</i></p><p class="meta">10–12 человек · большая компания</p></div></div>
+  <p class="incl rv">Входит в стоимость: <b>веники, полотенца, простыни, тапочки, чай</b>. Оплата картой, наличными или по QR-коду.</p>
+</div></section><section class="sec" id="ritual"><div class="wrap">
+  <div class="sec-h rv"><p class="kick">Как проходит вечер</p>
+    <h2>Четыре шага — <em>и вы в паре</em></h2>
+    <p class="sub">Договариваетесь заранее, приезжаете к своему часу и не ждёте у стойки.</p>
+  </div>
+  <div class="tl rv"><div class="step"><b>Шаг 01</b><h3>Бронь</h3><p>Позвоните или напишите в WhatsApp — подскажем свободные часы и подберём баню под размер компании.</p></div><div class="step"><b>Шаг 02</b><h3>Парная</h3><p>Русская на дровах или финская — на выбор. Веники, тапочки, полотенца и простыни уже внутри.</p></div><div class="step"><b>Шаг 03</b><h3>Отдых</h3><p>Комната отдыха, чай, Wi-Fi и TV/DVD. Формат семейный и без алкоголя — спокойно и по-домашнему.</p></div><div class="step"><b>Шаг 04</b><h3>Тандыр и мойка</h3><p>При комплексе работают тандыр с самсой и хлебом и автомойка: пока паритесь — машина ждёт чистой.</p></div></div>
+</div></section><section class="sec" id="inside"><div class="wrap">
+  <div class="sec-h rv"><p class="kick">Что внутри</p>
+    <h2>Всё, что <em>уже включено</em></h2>
+    <p class="sub">Баня семейного формата: до 12 человек, две парные, чай и полный набор белья.</p>
+  </div>
+  <div class="two">
+    <dl class="dl rv"><div><dt>Вместимость</dt><dd>до 12 человек</dd></div><div><dt>Парные</dt><dd>русская на дровах, финская</dd></div><div><dt>Входит</dt><dd>веники, полотенца, простыни, тапочки, чай</dd></div><div><dt>Связь</dt><dd>Wi-Fi, TV/DVD</dd></div><div><dt>Оплата</dt><dd>карта, наличные, QR-код</dd></div><div><dt>Рядом</dt><dd>автомойка, тандыр, навайхана</dd></div></dl>
+    <div class="rules rv"><b>Правила дома</b><ul><li>Без алкоголя — формат для отдыха, а не для шумных компаний</li><li>Семейный отдых: приходят с детьми и родителями</li><li>Халяль</li><li>Свободное время бронируем заранее — часы разбирают быстро</li></ul></div>
+  </div>
+</div></section><section class="sec"><div class="wrap">
+  <div class="sec-h rv"><p class="kick">Кадры</p><h2>Баня <em>изнутри</em></h2></div>
+  <div class="gal rv">
+    <figure><img src="img/g1.jpg" width="800" height="1000" alt="Grafit — фото бани из карточки 2ГИС" loading="lazy" decoding="async"><figcaption>Grafit · фото из карточки 2ГИС</figcaption></figure>
+    <figure><img src="img/g2.jpg" width="800" height="1000" alt="Интерьер бани Grafit" loading="lazy" decoding="async"><figcaption>Grafit · интерьер бани</figcaption></figure>
+    <figure><img src="img/g3.jpg" width="800" height="1000" alt="Grafit в Бесагаше, Райымбек батыра 2Б" loading="lazy" decoding="async"><figcaption>Grafit · Бесагаш, Райымбек батыра 2Б</figcaption></figure>
+  </div>
+</div></section><section class="sec" id="reviews"><div class="wrap">
+  <div class="sec-h rv"><p class="kick">Отзывы</p>
+  <p class="rev-foot rv">Все отзывы — <a href="https://2gis.com/firm/70000001083999098/tab/reviews" target="_blank" rel="noopener">в карточке 2ГИС</a></p>
+    <p class="sub">Что чаще всего пишут гости: чистота, пар и внимательный персонал.</p>
+  </div>
+  <div class="rev rv"><blockquote><p>Чистота на высоком уровне, всё ухожено и аккуратно. Парная — супер, тепло и комфортно. Отличное место для отдыха с друзьями или семьей.</p><cite>Гость 2ГИС · подтверждённый отзыв</cite></blockquote><blockquote><p>Пар обалденный, прямо как в настоящей русской бане. Очень уютная обстановка, персонал внимательный, всё объяснили и подсказали.</p><cite>Гость 2ГИС</cite></blockquote><blockquote><p>Всем рекомендую. Сразу на звонок ответили. Очень чисто и уютно, пар супер, обслуживание понравилось.</p><cite>Гость 2ГИС</cite></blockquote></div>
+  <p class="rev-foot rv">Все отзывы — <a href="https://2gis.com/firm/70000001083999098/tab/reviews" target="_blank" rel="noopener">в карточке 2ГИС</a></p>
+</div></section><section class="sec" id="find"><div class="wrap">
+  <div class="sec-h rv"><p class="kick">Как найти</p><h2>Бесагаш, <em>Райымбек батыра 2Б</em></h2>
+    <p class="sub">Съезд в сторону Бесагаша, ориентир — банный комплекс с тандыром у входа.</p></div>
+  <div class="find">
+    <div class="rv">
+      <dl class="fact">
+        <div><dt>Адрес</dt><dd>улица Райымбек батыра, 2Б<br>с. Бесагаш, Талгарский район, Алматинская область, 041609</dd></div>
+        <div><dt>Телефон</dt><dd><a href="tel:+77770075583">+7 777 007 55 83</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/77770075583?text=Здравствуйте!%20Хочу%20забронировать%20баню%20Grafit.%20Подскажите%20свободное%20время" target="_blank" rel="noopener">Написать в WhatsApp</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://instagram.com/grafit.sauna.almaty" target="_blank" rel="noopener">grafit.sauna.almaty</a></dd></div>
+      </dl>
+      <div class="hours" id="hours"><div data-days="1,2,3,4"><span>Пн — Чт</span><b>14:00 — 01:00</b></div><div data-days="5,6,0"><span>Пт — Вс</span><b>12:00 — 01:00</b></div></div>
+    </div>
+    <div class="rv"><div id="map" role="img" aria-label="Карта: Grafit, улица Райымбек батыра, 2Б, с. Бесагаш"></div>
+      <p class="map-note">Карта OpenStreetMap. Вход со стороны улицы — если не нашли, позвоните, подскажем.</p>
+    </div>
+  </div>
+</div></section><section class="final"><div class="wrap">
+  <p class="kick">Бронь</p>
+  <h2>Свободные часы разбирают заранее</h2>
+  <p>Напишите в WhatsApp или позвоните — скажем, какая парная свободна сегодня, и забронируем время.</p>
+  <div class="cta-row">
+    <a class="btn btn-brass" href="https://wa.me/77770075583?text=Здравствуйте!%20Хочу%20забронировать%20баню%20Grafit.%20Подскажите%20свободное%20время" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42-.14 0-.31-.02-.47-.02s-.44.06-.67.31c-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>Забронировать в WhatsApp</a>
+    <a class="btn btn-ghost" href="tel:+77770075583"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.7a16 16 0 0 0 6.2 6.2l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>+7 777 007 55 83</a>
+  </div>
+</div></section>
+</main><footer class="ft"><div class="wrap">
+  <div><b>Grafit</b> · семейная баня · улица Райымбек батыра, 2Б<br>с. Бесагаш, Талгарский район, Алматинская область<br>
+    <a href="tel:+77770075583">+7 777 007 55 83</a> · <a href="https://wa.me/77770075583?text=Здравствуйте!%20Хочу%20забронировать%20баню%20Grafit.%20Подскажите%20свободное%20время" target="_blank" rel="noopener">WhatsApp</a></div>
+  <div>Данные и фото — 2ГИС. Сайт сделан бесплатно: <a href="https://fntai.org" target="_blank" rel="noopener">FNT AI</a></div>
+</div></footer><div class="sticky" id="sticky">
+  <a class="btn btn-wa" href="https://wa.me/77770075583?text=Здравствуйте!%20Хочу%20забронировать%20баню%20Grafit.%20Подскажите%20свободное%20время" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42-.14 0-.31-.02-.47-.02s-.44.06-.67.31c-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>WhatsApp</a>
+  <a class="btn btn-ghost" href="tel:+77770075583"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.7a16 16 0 0 0 6.2 6.2l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Позвонить</a>
+</div>
+<script>
+(function(){
+  var doc=document.documentElement; doc.classList.remove("nojs"); doc.classList.add("js");
+  var HRS={"0": [720, 1500], "1": [840, 1500], "2": [840, 1500], "3": [840, 1500], "4": [840, 1500], "5": [720, 1500], "6": [720, 1500]};
+  var now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Almaty"}));
+  var d=now.getDay(), m=now.getHours()*60+now.getMinutes(), open=false, closeAt=0;
+  if(HRS[d]){ var s=HRS[d][0], en=Math.min(HRS[d][1],1440); if(m>=s && m<en){ open=true; closeAt=HRS[d][1] % 1440; } }
+  var prev=(d+6)%7;
+  if(!open && HRS[prev] && HRS[prev][1]>1440 && m < HRS[prev][1]-1440){ open=true; closeAt=HRS[prev][1]-1440; }
+  var el=document.getElementById("status"), tx=document.getElementById("status-text");
+  if(el && tx){
+    if(open){
+      var hh=Math.floor(closeAt/60)%24, mm=closeAt%60;
+      tx.textContent="Сейчас открыто до "+("0"+hh).slice(-2)+":"+("0"+mm).slice(-2);
+    } else { el.classList.add("closed"); tx.textContent="Закрыто — позвоните"; }
+  }
+  var hrs=document.getElementById("hours");
+  if(hrs){ var rw=hrs.querySelectorAll("[data-days]");
+    for(var i=0;i<rw.length;i++){ if(rw[i].getAttribute("data-days").split(",").indexOf(String(d))>-1){ rw[i].classList.add("now"); } } }
+  var sticky=document.getElementById("sticky");
+  if(sticky){ var on=false;
+    addEventListener("scroll",function(){ var y=pageYOffset||document.documentElement.scrollTop;
+      var need=y>innerHeight*0.7; if(need!==on){ on=need; sticky.classList.toggle("on",on); } },{passive:true}); }
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }); },{threshold:0.08,rootMargin:"0px 0px -6% 0px"});
+    document.querySelectorAll(".rv").forEach(function(n){ io.observe(n); });
+  } else { document.querySelectorAll(".rv").forEach(function(n){ n.classList.add("in"); }); }
+  function mapInit(){
+    if(!window.L) return;
+    try{
+      var map=L.map("map",{scrollWheelZoom:false}).setView([43.297811,77.036658],15);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
+      L.circleMarker([43.297811,77.036658],{radius:10,color:"#E0A151",weight:2,fillColor:"#E0A151",fillOpacity:0.45}).addTo(map).bindPopup("Grafit — семейная баня");
+    }catch(err){}
+  }
+  if(window.L){ mapInit(); } else {
+    var s2=document.createElement("script"); s2.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+    s2.onload=mapInit; s2.onerror=function(){}; document.head.appendChild(s2);
+  }
+})();
+</script>
+</body>
+</html>
